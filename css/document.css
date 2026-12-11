@@ -1,0 +1,289 @@
+/* ==============================
+   Document Header
+   ============================== */
+
+.document-header {
+  padding-block: var(--space-xl);
+  color: var(--color-white);
+  background-color: var(--color-navy);
+  border-bottom: 3px solid var(--color-gold);
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.candidate-initials {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-gold-light);
+}
+
+.header-top time {
+  font-size: 0.875rem;
+  color: var(--color-cream);
+}
+
+.header-content {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.company-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+}
+
+.document-header h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.position-title {
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
+  color: var(--color-cream);
+  font-weight: 500;
+}
+
+.candidate-name {
+  margin-top: var(--space-sm);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* ==============================
+   Document Actions
+   ============================== */
+
+.document-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.document-actions a,
+.document-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-white);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.document-actions a:hover,
+.document-actions button:not(:disabled):hover {
+  background-color: var(--color-gold-light);
+  color: var(--color-navy);
+}
+
+.document-actions button:disabled {
+  opacity: 0.5;
+}
+
+.document-actions :focus-visible {
+  outline-color: var(--color-gold-light);
+}
+
+/* ==============================
+   Document Content
+   ============================== */
+
+.document-content {
+  padding-block: var(--space-xl);
+}
+
+.document-content .container {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+/* ==============================
+   Criteria Sections
+   ============================== */
+
+.criteria-section {
+  overflow: hidden;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+}
+
+.section-heading {
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--color-ivory);
+  color: var(--color-navy);
+  font-size: 1.25rem;
+}
+
+.section-heading::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin-top: var(--space-sm);
+  background-color: var(--color-gold);
+}
+
+/* ==============================
+   Criteria Tables
+   ============================== */
+
+.criteria-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.criteria-table th,
+.criteria-table td {
+  padding: var(--space-md) var(--space-lg);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.criteria-table thead th {
+  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-bronze);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.criteria-table thead th:first-child {
+  width: 35%;
+}
+
+.criteria-table tbody th {
+  color: var(--color-navy);
+  font-weight: 500;
+}
+
+.criteria-table tbody tr + tr {
+  border-top: 1px solid var(--color-divider);
+}
+
+.criteria-table th + th,
+.criteria-table th + td {
+  border-left: 1px solid var(--color-divider);
+}
+
+/* ==============================
+   Suitability Evidence
+   ============================== */
+
+.criteria-table ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.criteria-table li + li {
+  margin-top: var(--space-sm);
+}
+
+.criteria-table li::marker {
+  color: var(--color-bronze);
+}
+
+/* ==============================
+   Document Footer
+   ============================== */
+
+.document-footer {
+  padding-block: var(--space-lg);
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.document-footer .container::before {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 1px;
+  margin: 0 auto var(--space-md);
+  background-color: var(--color-gold);
+}
+
+.document-footer p:first-of-type {
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+/* ==============================
+   Responsive Layout
+   ============================== */
+
+@media (max-width: 40rem) {
+  .document-header {
+    padding-block: var(--space-lg);
+  }
+
+  .document-content {
+    padding-block: var(--space-lg);
+  }
+
+  .section-heading {
+    padding: var(--space-md);
+    font-size: 1.125rem;
+  }
+
+  .criteria-table,
+  .criteria-table tbody,
+  .criteria-table tr,
+  .criteria-table tbody th,
+  .criteria-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .criteria-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .criteria-table tbody th,
+  .criteria-table td {
+    padding: var(--space-md);
+    border-left: none;
+  }
+
+  .criteria-table tbody th {
+    background-color: var(--color-ivory);
+  }
+
+  .criteria-table tbody th::before,
+  .criteria-table td::before {
+    display: block;
+    margin-bottom: var(--space-sm);
+    color: var(--color-bronze);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .criteria-table tbody th::before {
+    content: "Position Criteria";
+  }
+
+  .criteria-table td::before {
+    content: "My Suitability";
+  }
+}
