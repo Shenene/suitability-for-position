@@ -6,6 +6,8 @@
     <meta name="robots" content="noindex, nofollow">
 
     <title>Document Editor | Suitability for Position</title>
+
+    <link href="css/shared.css" rel="stylesheet">
 </head>
 
 <body>

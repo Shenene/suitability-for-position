@@ -6,6 +6,9 @@
     <meta name="robots" content="noindex, nofollow">
 
     <title>Suitability for Position | Your Name</title>
+
+    <link href="css/shared.css" rel="stylesheet">
+    <link href="css/document.css" rel="stylesheet">
 </head>
 
 <body>
