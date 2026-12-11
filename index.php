@@ -8,6 +8,7 @@
     <title>Document Editor | Suitability for Position</title>
 
     <link href="css/shared.css" rel="stylesheet">
+    <link href="css/editor.css" rel="stylesheet">
 </head>
 
 <body>

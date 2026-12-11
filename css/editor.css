@@ -1,0 +1,293 @@
+/* ==============================
+   Editor Header
+   ============================== */
+
+.editor-header {
+  padding-block: var(--space-xl);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border-bottom: 3px solid var(--color-gold);
+}
+
+.editor-header .container {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.eyebrow {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+}
+
+.editor-header h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.editor-header p:last-child {
+  color: var(--color-cream);
+}
+
+/* ==============================
+   Editor Layout
+   ============================== */
+
+.editor-content {
+  padding-block: var(--space-xl);
+}
+
+#document-form {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.editor-section {
+  min-width: 0;
+  padding: var(--space-md);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+}
+
+.editor-section > h2 {
+  margin-bottom: var(--space-lg);
+  font-size: 1.25rem;
+  color: var(--color-navy);
+}
+
+.editor-section > h2::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin-top: var(--space-sm);
+  background-color: var(--color-gold);
+}
+
+/* ==============================
+   Form Fields
+   ============================== */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+.form-group {
+  display: grid;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.form-group label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+  color: var(--color-charcoal);
+}
+
+.form-group input {
+  min-height: 2.75rem;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input:hover,
+.form-group textarea:hover {
+  border-color: var(--color-bronze);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--color-bronze);
+  outline: 2px solid var(--color-bronze);
+  outline-offset: 1px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #757575;
+}
+
+.form-help {
+  font-size: 0.8125rem;
+  color: var(--color-charcoal);
+}
+
+/* ==============================
+   Section Editor
+   ============================== */
+
+#sections-container,
+.criteria-container {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.section-editor,
+.criterion-editor {
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-md);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+}
+
+.section-editor {
+  background-color: var(--color-ivory);
+}
+
+.criterion-editor {
+  background-color: var(--color-white);
+}
+
+.section-editor legend,
+.criterion-editor legend {
+  padding-inline: var(--space-sm);
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+/* ==============================
+   Editor Buttons
+   ============================== */
+
+.editor-content button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.editor-content button:not(:disabled):hover {
+  background-color: var(--color-ivory);
+  border-color: var(--color-bronze);
+}
+
+.editor-content button:disabled {
+  opacity: 0.55;
+}
+
+/* ==============================
+   Section and Criterion Actions
+   ============================== */
+
+.section-actions,
+.criterion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.section-actions button,
+.criterion-actions button {
+  font-size: 0.8125rem;
+}
+
+.add-criterion-button,
+#add-section-button {
+  width: 100%;
+}
+
+#add-section-button {
+  margin-top: var(--space-md);
+}
+
+/* ==============================
+   Document Actions
+   ============================== */
+
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.editor-actions button {
+  flex: 1 1 auto;
+}
+
+.editor-actions button[value="export"] {
+  background-color: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.editor-actions button[value="export"]:not(:disabled):hover {
+  background-color: var(--color-gold-light);
+  border-color: var(--color-gold-light);
+  color: var(--color-navy);
+}
+
+/* ==============================
+   Editor Footer
+   ============================== */
+
+.editor-footer {
+  padding-block: var(--space-lg);
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.editor-footer .container::before {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 1px;
+  margin: 0 auto var(--space-md);
+  background-color: var(--color-gold);
+}
+
+/* ==============================
+   Responsive Layout
+   ============================== */
+
+@media (width > 40rem) {
+  .editor-section {
+    padding: var(--space-lg);
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .section-editor,
+  .criterion-editor {
+    padding: var(--space-lg);
+  }
+
+  .editor-actions button {
+    flex: 0 0 auto;
+  }
+
+  .editor-actions button[value="export"] {
+    margin-inline-start: auto;
+  }
+}
