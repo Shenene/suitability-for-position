@@ -1,3 +1,62 @@
+<?php
+
+// Sample document data
+$document ??= [
+    'companyName' => 'Example Company',
+    'positionTitle' => 'Example Position',
+    'candidateName' => 'Your Name',
+    'date' => '2026-12-15',
+    'githubUrl' => 'https://github.com/',
+    'sections' => [
+        [
+            'heading' => 'Role Responsibilities',
+            'criteria' => [
+                [
+                    'requirement' => 'Experience developing and delivering software solutions.',
+                    'suitability' => [
+                        'Relevant software development qualifications and training.',
+                        'Practical experience designing, developing and testing applications.'
+                    ]
+                ],
+                [
+                    'requirement' => 'Ability to work collaboratively within Agile project teams.',
+                    'suitability' => [
+                        'Knowledge of Agile methodologies and sprint-based working.',
+                        'Experience communicating progress, identifying blockers and discussing upcoming priorities.',
+                        'Experience applying an iterative approach to design and development.',
+                        'Experience using project management tools to organise tasks and track progress.'
+                    ]
+                 ]
+            ]
+        ], 
+        [
+                    'heading' => 'Technical Skills & Experience',
+                    'criteria' => [
+                [
+                    'requirement' => 'Experience building and consuming APIs.',
+                    'suitability' => [
+                        'Experience designing and implementing application programming interfaces.',
+                        'Experience integrating frontend applications with backend services.',
+                        'Knowledge of API testing, request handling and authentication.'
+                    ]
+                ]
+
+            ]
+        ]        
+    ]
+];
+
+// Format the document date
+$formattedDate = (new DateTimeImmutable($document['date']))->format('F Y');
+
+// Escape content before displaying it in HTML
+function escapeHtml(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="en-NZ">
 <head>
@@ -5,7 +64,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
 
-    <title>Suitability for Position | Your Name</title>
+    <title>Suitability for Position | <?= escapeHtml($document['candidateName']) ?></title>
 
     <link href="css/shared.css" rel="stylesheet">
     <link href="css/document.css" rel="stylesheet">
@@ -19,23 +78,28 @@
 
             <div class="header-top">
                 <span class="candidate-initials">YN.</span>
-                <time datetime="2026-12">December 2026</time>
+                <time datetime="<?= escapeHtml($document['date']) ?>">
+                    <?= escapeHtml($formattedDate) ?>
+                </time>
             </div>
 
             <div class="header-content">
-                <p class="company-name">Prepared for Example Company</p>
+                <p class="company-name">Prepared for <?= escapeHtml($document['companyName']) ?></p>
 
                 <h1>Suitability for Position</h1>
 
-                <h2 class="position-title">Example Position</h2>
+                <h2 class="position-title">
+                    <?= escapeHtml($document['positionTitle']) ?></h2>
 
-                <p class="candidate-name">Your Name</p>
+                <p class="candidate-name">
+                    <?= escapeHtml($document['candidateName']) ?> 
+                </p>
             </div>
 
             <nav class="document-actions" aria-label="Document actions">
                 <button type="button" disabled>Resume</button>
 
-                <a href="https://github.com/"
+                <a href="<?= escapeHtml($document['githubUrl']) ?>"
                    target="_blank"
                    rel="noopener noreferrer">
                     GitHub
@@ -52,89 +116,17 @@
         <div class="container">
 
             <!-- Role Responsibilities -->
-            <section class="criteria-section">
+            <?php foreach ($document['sections'] as $section): ?>
 
-                <h2 class="section-heading">Role Responsibilities</h2>
 
-                <table class="criteria-table"
-                       aria-label="Role responsibilities and suitability">
-
-                    <thead>
-                        <tr>
-                            <th scope="col">Position Criteria</th>
-                            <th scope="col">My Suitability</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        <tr>
-                            <th scope="row">
-                                Experience developing and delivering
-                                software solutions.
-                            </th>
-
-                            <td>
-                                <ul>
-                                    <li>
-                                        Relevant software development
-                                        qualifications and training.
-                                    </li>
-
-                                    <li>
-                                        Practical experience designing,
-                                        developing and testing applications.
-                                    </li>
-                                </ul>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <th scope="row">
-                                Ability to work collaboratively within
-                                Agile project teams.
-                            </th>
-
-                            <td>
-                                <ul>
-                                    <li>
-                                        Knowledge of Agile methodologies
-                                        and sprint-based working.
-                                    </li>
-
-                                    <li>
-                                        Experience communicating progress,
-                                        identifying blockers and discussing
-                                        upcoming priorities.
-                                    </li>
-
-                                    <li>
-                                        Experience applying an iterative
-                                        approach to design and development.
-                                    </li>
-
-                                    <li>
-                                        Experience using project management
-                                        tools to organise tasks and track
-                                        progress.
-                                    </li>
-                                </ul>
-                            </td>
-                        </tr>
-                    </tbody>
-
-                </table>
-
-            </section>
-
-            <!-- Technical Skills and Experience -->
             <section class="criteria-section">
 
                 <h2 class="section-heading">
-                    Technical Skills &amp; Experience
+                    <?= escapeHtml($section['heading']) ?>        
                 </h2>
 
                 <table class="criteria-table"
-                       aria-label="Technical skills and suitability">
+                       aria-label="<?= escapeHtml($section['heading'] . 'and suitability') ?>">
 
                     <thead>
                         <tr>
@@ -144,44 +136,46 @@
                     </thead>
 
                     <tbody>
+                        <?php foreach ($section['criteria'] as $criterion): ?>
+
                         <tr>
                             <th scope="row">
-                                Experience building and consuming APIs.
+                                <?= escapeHtml($criterion['requirement']) ?>
                             </th>
 
                             <td>
                                 <ul>
-                                    <li>
-                                        Experience designing and implementing
-                                        application programming interfaces.
-                                    </li>
+                                    <?php foreach($criterion['suitability'] as $evidence): ?>
 
-                                    <li>
-                                        Experience integrating frontend
-                                        applications with backend services.
-                                    </li>
+                                    <li><?= escapeHtml($evidence) ?></li>
 
-                                    <li>
-                                        Knowledge of API testing, request
-                                        handling and authentication.
-                                    </li>
+                                    <?php endforeach; ?>
+
                                 </ul>
                             </td>
                         </tr>
+
+                        <?php endforeach; ?>
+                        
                     </tbody>
 
                 </table>
 
             </section>
 
+            <?php endforeach; ?>
+            
         </div>
     </main>
 
     <!-- Document Footer -->
     <footer class="document-footer">
         <div class="container">
-            <p>Your Name</p>
-            <p>Suitability for Position &middot; Example Company</p>
+            <p><?= escapeHtml($document['candidateName']) ?></p>
+
+            <p>Suitability for Position &middot; 
+                <?= escapeHtml($document['companyName']) ?>
+            </p>
         </div>
     </footer>
 
