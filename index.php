@@ -9,6 +9,8 @@
 
     <link href="css/shared.css" rel="stylesheet">
     <link href="css/editor.css" rel="stylesheet">
+
+    <script src="js/editor.js" defer></script>
 </head>
 
 <body>
@@ -117,15 +119,21 @@
 
                             <div class="section-actions">
 
-                                <button type="button" disabled>
+                                <button type="button"
+                                    data-action="move-up" 
+                                    disabled>
                                     Move up
                                 </button>
 
-                                <button type="button" disabled>
+                                <button type="button"
+                                    data-action="move-down" 
+                                    disabled>
                                     Move down
                                 </button>
 
-                                <button type="button" disabled>
+                                <button type="button"
+                                    data-action="remove" 
+                                    disabled>
                                     Remove section
                                 </button>
 
@@ -154,15 +162,21 @@
 
                                     <div class="criterion-actions">
 
-                                        <button type="button" disabled>
+                                        <button type="button" 
+                                            data-action="move-up"
+                                            disabled>
                                             Move up
                                         </button>
 
-                                        <button type="button" disabled>
+                                        <button type="button"
+                                            data-action="move-down"
+                                            disabled>
                                             Move down
                                         </button>
 
-                                        <button type="button" disabled>
+                                        <button type="button"
+                                            data-action="remove"
+                                            disabled>
                                             Remove criterion
                                         </button>
 
