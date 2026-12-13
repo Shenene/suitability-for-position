@@ -9,6 +9,8 @@
 
     <link href="css/shared.css" rel="stylesheet">
     <link href="css/editor.css" rel="stylesheet">
+
+    <script src="js/editor.js" defer></script>
 </head>
 
 <body>
