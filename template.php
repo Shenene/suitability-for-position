@@ -6,6 +6,7 @@ $document ??= [
     'positionTitle' => 'Example Position',
     'candidateName' => 'Your Name',
     'date' => '2026-12-15',
+    'resumeUrl' => '',
     'githubUrl' => 'https://github.com/',
     'sections' => [
         [
@@ -46,14 +47,50 @@ $document ??= [
     ]
 ];
 
-// Format the document date
-$formattedDate = (new DateTimeImmutable($document['date']))->format('F Y');
-
 // Escape content before displaying it in HTML
 function escapeHtml(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
+
+// Generate initials from the candidate's name
+function getInitials(string $name): string
+{
+   preg_match_all('/(?:^|\s)(\p{L})/u', trim($name), $matches); 
+   
+   $letters = $matches[1] ?? [];
+
+   if(empty($letters)) {
+    return '';
+   }
+
+   $initials = $letters[0];
+
+   if (count($letters) > 1) {
+    $initials .= $letters[count($letters) - 1]; 
+   }
+
+     return (function_exists('mb_strtoupper')
+        ? mb_strtoupper($initials, 'UTF-8')
+        : strtoupper($initials)) . '.';
+}
+
+// Valid web URLs
+function isValidWebUrl(string $url): bool 
+{
+    if (!filter_var($url, FILTER_VALIDATE_URL)) {
+        return false;
+    }
+
+    $scheme = parse_url($url, PHP_URL_SCHEME);
+
+    return in_array($scheme, ['http', 'https'], true); 
+}
+
+
+// Format the document date
+$formattedDate = (new DateTimeImmutable($document['date']))->format('F Y');
+$initials = getInitials($document['candidateName']); 
 
 ?>
 
@@ -77,19 +114,25 @@ function escapeHtml(string $value): string
         <div class="container">
 
             <div class="header-top">
-                <span class="candidate-initials">YN.</span>
+                <span class="candidate-initials">
+                    <?= escapeHtml($initials) ?>
+                </span>
+                
                 <time datetime="<?= escapeHtml($document['date']) ?>">
                     <?= escapeHtml($formattedDate) ?>
                 </time>
             </div>
 
             <div class="header-content">
-                <p class="company-name">Prepared for <?= escapeHtml($document['companyName']) ?></p>
+                <p class="company-name">
+                    Prepared for <?= escapeHtml($document['companyName']) ?>
+                </p>
 
                 <h1>Suitability for Position</h1>
 
                 <h2 class="position-title">
-                    <?= escapeHtml($document['positionTitle']) ?></h2>
+                    <?= escapeHtml($document['positionTitle']) ?>
+                </h2>
 
                 <p class="candidate-name">
                     <?= escapeHtml($document['candidateName']) ?> 
@@ -97,13 +140,32 @@ function escapeHtml(string $value): string
             </div>
 
             <nav class="document-actions" aria-label="Document actions">
+
+                <?php if (isValidWebUrl($document['resumeUrl'])): ?>
+
+                <a href="<?= escapeHtml($document['resumeUrl']) ?>"
+                    target="_blank"
+                    rel="noopener noreferrer">Resume</a>
+
+                    <?php else: ?>
+
                 <button type="button" disabled>Resume</button>
+
+                <?php endif; ?>
+
+                <?php if (isValidWebUrl($document['githubUrl'])): ?>
 
                 <a href="<?= escapeHtml($document['githubUrl']) ?>"
                    target="_blank"
                    rel="noopener noreferrer">
                     GitHub
                 </a>
+
+                <?php else: ?>
+
+                    <button type="button" disabled>GitHub</button>
+
+                    <?php endif; ?>
 
                 <button type="button" disabled>Print</button>
             </nav>
