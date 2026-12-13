@@ -244,7 +244,7 @@
                     <button type="submit"
                             name="action"
                             value="preview"
-                            disabled>
+                           formtarget="_blank">
                         Preview
                     </button>
 
