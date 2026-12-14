@@ -378,7 +378,7 @@
     border-radius: 0;
   }
 
-  .criteria-section:has(.criteria-table tbody tr:only-child) {
+  .criteria-section:not(:has(.criteria-table tbody tr:nth-child(3))) {
     break-inside: avoid;
   }
 
@@ -386,6 +386,7 @@
     padding: 2mm 0;
     background-color: var(--color-white);
     font-size: 13pt;
+    break-inside: avoid;
     break-after: avoid;
   }
 
