@@ -227,7 +227,7 @@
    Responsive Layout
    ============================== */
 
-@media (max-width: 40rem) {
+@media screen and (max-width: 40rem) {
   .document-header {
     padding-block: var(--space-lg);
   }
@@ -285,5 +285,159 @@
 
   .criteria-table td::before {
     content: "My Suitability";
+  }
+}
+
+/* ==============================
+   Print Layout
+   ============================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+
+  body {
+    background-color: var(--color-white);
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+
+  .container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  /* Header */
+  .document-header {
+    padding: 0 0 5mm;
+    background-color: var(--color-white);
+    color: var(--color-navy);
+    border-bottom: 2px solid var(--color-gold);
+    break-inside: avoid;
+  }
+
+  .header-top {
+    margin-bottom: 4mm;
+  }
+
+  .candidate-initials {
+    font-size: 15pt;
+    color: var(--color-bronze);
+  }
+
+  .header-top time {
+    font-size: 9pt;
+    color: var(--color-charcoal);
+  }
+
+  .header-content {
+    gap: 2mm;
+  }
+
+  .company-name {
+    font-size: 9pt;
+    color: var(--color-bronze);
+  }
+
+  .document-header h1 {
+    font-size: 22pt;
+  }
+
+  .position-title {
+    font-size: 14pt;
+    color: var(--color-navy);
+  }
+
+  .candidate-name {
+    margin-top: 1mm;
+    font-size: 11pt;
+  }
+
+  /* Hide interactive controls */
+  .document-actions {
+    display: none;
+  }
+
+  /* Document content */
+  .document-content {
+    padding-block: 5mm 0;
+  }
+
+  .document-content .container {
+    display: block;
+  }
+
+  /* Criteria sections */
+  .criteria-section {
+    margin-bottom: 5mm;
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+  }
+
+  .criteria-section:has(.criteria-table tbody tr:only-child) {
+    break-inside: avoid;
+  }
+
+  .section-heading {
+    padding: 2mm 0;
+    background-color: var(--color-white);
+    font-size: 13pt;
+    break-after: avoid;
+  }
+
+  .section-heading::after {
+    height: 0;
+    margin-top: 2mm;
+    border-bottom: 2px solid var(--color-gold);
+  }
+
+  /* Criteria tables */
+  .criteria-table {
+    break-before: avoid;
+  }
+
+  .criteria-table thead {
+    display: table-header-group;
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  .criteria-table tr {
+    break-inside: avoid;
+  }
+
+  .criteria-table th,
+  .criteria-table td {
+    padding: 3mm;
+    border: 1px solid var(--color-divider);
+  }
+
+  .criteria-table thead th {
+    font-size: 8.5pt;
+  }
+
+  .criteria-table ul {
+    padding-inline-start: 4mm;
+  }
+
+  .criteria-table li + li {
+    margin-top: 1.5mm;
+  }
+
+  /* Footer */
+  .document-footer {
+    padding-block: 4mm 0;
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+
+  .document-footer .container::before {
+    height: 0;
+    margin-bottom: 3mm;
+    border-bottom: 1px solid var(--color-gold);
   }
 }

@@ -167,7 +167,7 @@ $initials = getInitials($document['candidateName']);
 
                     <?php endif; ?>
 
-                <button type="button" disabled>Print</button>
+                <button type="button" onclick="window.print()">Print</button>
             </nav>
 
         </div>
