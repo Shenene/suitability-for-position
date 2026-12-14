@@ -7,6 +7,8 @@ const addSectionButton = document.querySelector("#add-section-button");
 const saveDocumentButton = document.querySelector("#save-document-button");
 const loadDocumentButton = document.querySelector("#load-document-button");
 
+const draftStorageKey = "suitability-for-position-draft";
+
 const documentFields = ["companyName", "positionTitle", "candidateName", "date", "resumeUrl", "githubUrl"];
 
 // Store reusable copies of the original HTML structure
@@ -22,6 +24,15 @@ fileInput.accept = ".json,application/json";
 fileInput.hidden = true;
 
 document.body.appendChild(fileInput);
+
+// Create an autosave status message
+const draftStatus = document.createElement("p");
+
+draftStatus.className = "form-help";
+draftStatus.setAttribute("role", "status");
+draftStatus.textContent = "Autosave ready. Use Save for a JSON backup.";
+
+documentForm.appendChild(draftStatus);
 
 // Create an empty copy of a template
 function createBlankCopy(template) {
@@ -104,6 +115,7 @@ function addSection() {
   sectionsContainer.appendChild(section);
 
   updateIndexes();
+  saveDraft();
 
   section.querySelector('input[name$="[heading]"]').focus();
 }
@@ -116,6 +128,7 @@ function addCriterion(section) {
   criteriaContainer.appendChild(criterion);
 
   updateIndexes();
+  saveDraft();
 
   criterion.querySelector('textarea[name$="[requirement]"]').focus();
 }
@@ -129,6 +142,7 @@ function moveItem(item, action) {
   }
 
   updateIndexes();
+  saveDraft();
 }
 
 // Remove a section or criterion
@@ -156,6 +170,7 @@ function removeItem(item) {
   item.remove();
 
   updateIndexes();
+  saveDraft();
 
   nextItem?.querySelector("input, textarea")?.focus();
 }
@@ -304,8 +319,59 @@ async function loadDocument(file) {
     }
 
     populateDocument(data);
+    saveDraft();
   } catch (error) {
     window.alert("Unable to load the document. Please select a valid JSON file.");
+  }
+}
+
+// Automatically save the current draft
+function saveDraft() {
+  try {
+    const data = getDocumentData();
+
+    localStorage.setItem(draftStorageKey, JSON.stringify(data));
+
+    const message = "Draft autosaved in this browser. Use Save for a JSON backup.";
+
+    if (draftStatus.textContent !== message) {
+      draftStatus.textContent = message;
+    }
+  } catch (error) {
+    draftStatus.textContent = "Autosave unavailable. Use Save to keep a copy of your document.";
+  }
+}
+
+// Restore the previous draft
+function restoreDraft() {
+  try {
+    const savedDraft = localStorage.getItem(draftStorageKey);
+
+    if (!savedDraft) {
+      return;
+    }
+
+    const data = JSON.parse(savedDraft);
+
+    if (!isValidDocument(data)) {
+      draftStatus.textContent = "Previous draft could not be restored. Use Load to open a saved document.";
+
+      return;
+    }
+
+    const confirmed = window.confirm("Restore your previous draft? Select Cancel to discard it and start a new document.");
+
+    if (confirmed) {
+      populateDocument(data);
+
+      draftStatus.textContent = "Previous draft restored. Use Save for a JSON backup.";
+    } else {
+      localStorage.removeItem(draftStorageKey);
+
+      draftStatus.textContent = "New document started. Autosave ready.";
+    }
+  } catch (error) {
+    draftStatus.textContent = "Unable to restore the previous draft. Use Load to open a saved document.";
   }
 }
 
@@ -313,6 +379,8 @@ async function loadDocument(file) {
 addSectionButton.addEventListener("click", addSection);
 
 saveDocumentButton.addEventListener("click", saveDocument);
+
+documentForm.addEventListener("input", saveDraft);
 
 loadDocumentButton.addEventListener("click", () => {
   fileInput.value = "";
@@ -369,3 +437,4 @@ saveDocumentButton.disabled = false;
 loadDocumentButton.disabled = false;
 
 updateIndexes();
+restoreDraft();
