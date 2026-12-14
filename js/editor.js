@@ -1,13 +1,27 @@
 "use strict";
 
 // Editor elements
+const documentForm = document.querySelector("#document-form");
 const sectionsContainer = document.querySelector("#sections-container");
 const addSectionButton = document.querySelector("#add-section-button");
+const saveDocumentButton = document.querySelector("#save-document-button");
+const loadDocumentButton = document.querySelector("#load-document-button");
+
+const documentFields = ["companyName", "positionTitle", "candidateName", "date", "resumeUrl", "githubUrl"];
 
 // Store reusable copies of the original HTML structure
 const sectionTemplate = sectionsContainer.querySelector(".section-editor").cloneNode(true);
 
 const criterionTemplate = sectionTemplate.querySelector(".criterion-editor").cloneNode(true);
+
+// Create a file input for loading JSON documents
+const fileInput = document.createElement("input");
+
+fileInput.type = "file";
+fileInput.accept = ".json,application/json";
+fileInput.hidden = true;
+
+document.body.appendChild(fileInput);
 
 // Create an empty copy of a template
 function createBlankCopy(template) {
@@ -146,8 +160,172 @@ function removeItem(item) {
   nextItem?.querySelector("input, textarea")?.focus();
 }
 
+// Collect the current document information
+function getDocumentData() {
+  const data = {};
+
+  documentFields.forEach((key) => {
+    data[key] = documentForm.elements.namedItem(key).value;
+  });
+
+  const sections = sectionsContainer.querySelectorAll(".section-editor");
+
+  data.sections = Array.from(sections).map((section) => {
+    const heading = section.querySelector('input[name$="[heading]"]');
+
+    const criteria = section.querySelectorAll(".criterion-editor");
+
+    return {
+      heading: heading.value,
+
+      criteria: Array.from(criteria).map((criterion) => {
+        const requirement = criterion.querySelector('textarea[name$="[requirement]"]');
+
+        const suitability = criterion.querySelector('textarea[name$="[suitability]"]');
+
+        return {
+          requirement: requirement.value,
+          suitability: suitability.value.split(/\r\n|\r|\n/),
+        };
+      }),
+    };
+  });
+
+  return data;
+}
+
+// Save the document as a JSON file
+function saveDocument() {
+  const data = getDocumentData();
+
+  const json = JSON.stringify(data, null, 4);
+
+  const blob = new Blob([json], {
+    type: "application/json",
+  });
+
+  const companyName = data.companyName
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  const filename = `${companyName || "untitled"}-suitability.json`;
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = filename;
+
+  document.body.appendChild(link);
+
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// Validate the structure of a saved document
+function isValidDocument(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return false;
+  }
+
+  const validDetails = documentFields.every((key) => typeof data[key] === "string");
+
+  if (!validDetails) {
+    return false;
+  }
+
+  if (!Array.isArray(data.sections) || data.sections.length === 0) {
+    return false;
+  }
+
+  return data.sections.every((section) => section && typeof section.heading === "string" && Array.isArray(section.criteria) && section.criteria.length > 0 && section.criteria.every((criterion) => criterion && typeof criterion.requirement === "string" && Array.isArray(criterion.suitability) && criterion.suitability.every((line) => typeof line === "string")));
+}
+
+// Populate the editor using saved document information
+function populateDocument(data) {
+  const fragment = document.createDocumentFragment();
+
+  data.sections.forEach((sectionData) => {
+    const section = createBlankCopy(sectionTemplate);
+
+    section.querySelector('input[name$="[heading]"]').value = sectionData.heading;
+
+    const criteriaContainer = section.querySelector(".criteria-container");
+
+    criteriaContainer.replaceChildren();
+
+    sectionData.criteria.forEach((criterionData) => {
+      const criterion = createBlankCopy(criterionTemplate);
+
+      criterion.querySelector('textarea[name$="[requirement]"]').value = criterionData.requirement;
+
+      criterion.querySelector('textarea[name$="[suitability]"]').value = criterionData.suitability.join("\n");
+
+      criteriaContainer.appendChild(criterion);
+    });
+
+    fragment.appendChild(section);
+  });
+
+  documentFields.forEach((key) => {
+    documentForm.elements.namedItem(key).value = data[key];
+  });
+
+  sectionsContainer.replaceChildren(fragment);
+
+  updateIndexes();
+
+  documentForm.elements.namedItem("companyName").focus();
+}
+
+// Load a saved JSON document
+async function loadDocument(file) {
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+
+    if (!isValidDocument(data)) {
+      window.alert("This file is not a valid suitability document.");
+      return;
+    }
+
+    const hasContent = Array.from(documentForm.querySelectorAll("input, textarea")).some((field) => field.value.trim() !== "");
+
+    if (hasContent) {
+      const confirmed = window.confirm("Loading this document will replace the current information. Continue?");
+
+      if (!confirmed) {
+        return;
+      }
+    }
+
+    populateDocument(data);
+  } catch (error) {
+    window.alert("Unable to load the document. Please select a valid JSON file.");
+  }
+}
+
 // Event listeners
 addSectionButton.addEventListener("click", addSection);
+
+saveDocumentButton.addEventListener("click", saveDocument);
+
+loadDocumentButton.addEventListener("click", () => {
+  fileInput.value = "";
+  fileInput.click();
+});
+
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files[0];
+
+  if (file) {
+    loadDocument(file);
+  }
+});
 
 sectionsContainer.addEventListener("click", (event) => {
   const button = event.target.closest("button");
@@ -187,5 +365,7 @@ sectionsContainer.addEventListener("click", (event) => {
 
 // Initialise the editor
 addSectionButton.disabled = false;
+saveDocumentButton.disabled = false;
+loadDocumentButton.disabled = false;
 
 updateIndexes();
