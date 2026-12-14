@@ -265,7 +265,7 @@
                     <button type="submit"
                             name="action"
                             value="export"
-                            disabled>
+                            formtarget="_blank">
                         Generate document
                     </button>
 

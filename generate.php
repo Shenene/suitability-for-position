@@ -123,9 +123,35 @@ foreach ($sections as $section) {
 // Determine the requested action
 $action = $_POST['action'] ?? 'preview';
 
-if ($action !== 'preview') {
-    validationError('This document action is not available yet.');
+if (!in_array($action, ['preview', 'export'], true)) {
+    validationError('This document action is not available.');
 }
+
+
+// Prepare a standalone HTML download
+if ($action === 'export') {
+    $sharedCss = @file_get_contents(__DIR__ . '/css/shared.css');
+    $documentCss = @file_get_contents(__DIR__ . '/css/document.css');
+
+    if ($sharedCss === false || $documentCss === false) {
+        http_response_code(500);
+        header('Content-Type: text/plain; charset=UTF-8');
+        exit('Unable to load the document stylesheets.');
+    }
+
+    $embeddedStyles = $sharedCss . "\n\n" . $documentCss;
+
+    // Create a safe download filename
+    $companyName = strtolower($document['companyName']);
+    $companyName = preg_replace('/[^a-z0-9]+/', '-', $companyName);
+    $companyName = trim($companyName, '-');
+
+    $filename = ($companyName ?: 'untitled') . '-suitability.html';
+
+    header('Content-Type: text/html; charset=UTF-8');
+    header('Content-Disposition: attachment; filename="' . $filename . '"');
+}
+
 
 // Render the document
 require __DIR__ . '/template.php';

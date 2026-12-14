@@ -103,8 +103,14 @@ $initials = getInitials($document['candidateName']);
 
     <title>Suitability for Position | <?= escapeHtml($document['candidateName']) ?></title>
 
+    <?php if (isset($embeddedStyles)): ?>
+    <style>
+        <?= $embeddedStyles ?>
+    </style>
+<?php else: ?>
     <link href="css/shared.css" rel="stylesheet">
     <link href="css/document.css" rel="stylesheet">
+<?php endif; ?>
 </head>
 
 <body>
